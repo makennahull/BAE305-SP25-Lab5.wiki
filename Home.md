@@ -10,7 +10,7 @@ The goal of this lab is to understand the basics of microcontrollers using an Ar
 
 
 # Materials
-List materials used in the lab (not the testing equipment, but that used to build the lab project)
+
 * Two resistors: 330Ω, 10kΩ
 * RedBoard
 * Photoresistor
@@ -69,21 +69,12 @@ void recvWithEndMarker() {
 # Test Results
 The results obtained for step 1.1 of this lab are shown in the table below.
 **Table 1: Resistor Values Table**
-|Expected Value (&Omega;)|Measured Value (&Omega;)|Within Tolerance|
-|----------|----------|----------|
-|4.7M|4.69M|Yes|
-|15|15.1|Yes|
-|180|180.3|Yes|
-|8200|8220|Yes|
-  
-2. The results obtained for step 1.2 of this lab are shown in the table below.
-**Table 2: Capacitor Values Table**
-|Expected Value (&mu;F)|Measured Value (&mu;F)|Within Tolerance|
-|----------|----------|----------|
-|470|400|Yes|
-|1|1.08|Yes|
-|0.000022|0.00039|No|
-|0.001|0.00145|Yes|
+|Expected Value (&Omega;)|Measured Value (&Omega;)|
+|----------|----------|
+|330|326|
+|15|15.1|
+
+
 
 # Discussion
 
