@@ -12,11 +12,11 @@ The goal of this lab is to understand the basics of microcontrollers using an Ar
 # Materials
 List materials used in the lab (not the testing equipment, but that used to build the lab project)
 * Two resistors: 330Ω, 10kΩ
-*RedBoard
-*Photoresistor
-*An LED
-*A momentary button
-*10kΩ potentiomer
+* RedBoard
+* Photoresistor
+* An LED
+* A momentary button
+* 10kΩ potentiomer
 
 # Assembly Procedures
 Provide basic summary of steps performed in lab (**Do not copy and paste from lab assignment.**) The important part here is to provide detail that you had to develop in the lab which will be more important in later labs.
