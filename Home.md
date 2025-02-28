@@ -80,7 +80,7 @@ The results obtained for step 1.1 of this lab are shown in the table below.
 
 Did you make any design decisions that had an impact on the results? How did they impact the results? What do the results mean?
 Think about the lab exercises and make any interesting observation or analysis in this section too. Show that you learned something in this lab.
-
+There are quite few differences between analog and digital signals. 
 
 # Conclusion
 Summarize what your aim was, what you did and what were the most important results. If you have any ideas or feedback about the lab you can propose them here (no complaints).
