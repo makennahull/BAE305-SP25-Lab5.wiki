@@ -84,7 +84,11 @@ Think about the lab exercises and make any interesting observation or analysis i
 By decreasing the delay in the code, the LED will stay illuminated even though it is still blinking. To accomplish this, we set the delay for both sections of the code to 10. This phenomenon, where the human eye maintains the impression of light even after removing the light source, is known as the persistence of vision. The persistence of vision plays a significant role in films to give the impression of motion. In movies, there are 35 frames per second. 
 
 
-There are quite few differences between analog and digital signals. One of the main differences is that analog signals are continuous, while digital signals are discrete. 
+There are quite a few differences between analog and digital signals. One of the main differences is that analog signals are continuous, while digital signals are discrete. Analog signals represent an infinite number of values. Most real-world measures are analog, such as temperature, time, length, color, and brightness. Digital signals can represent two states: on and off, usually represented by a 0 or a 1. As you move the potentiometer to control the LED, the serial monitor refresh rate changes. When the potentiometer value is higher, the serial monitor refresh takes longer, as does the blinking of the LED. Similarly, when the potentiometer value is lower, the refresh takes less time, and the light flickers faster. 
+
+Blocking the light from the photoresistor does not immediately result in the LED turning off. This is because there is a delay of SensorValue between the on and off of the LED after covering and uncovering.  
+
+Once the oscilloscope is connected to the LED, you can observe what happens to the signal and LED brightness when the potentiometer is turned. The frequency on the oscilloscope is constant, the pulse width is the only thing that changes. When the potentiometer value increases, the pulse width, LED brightness, and sensor value all increase. AS the potentiometer values decreased. the pulse width, sensor value, and LED brightness all decrease. 
 
 # Conclusion
 Summarize what your aim was, what you did and what were the most important results. If you have any ideas or feedback about the lab you can propose them here (no complaints).
