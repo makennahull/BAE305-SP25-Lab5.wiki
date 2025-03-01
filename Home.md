@@ -74,7 +74,13 @@ The results obtained for step 1.1 of this lab are shown in the table below.
 |330|326|
 |15|15.1|
 
-
+**Table 2: Analog Values from Objects Blocking Light to Photoresistor**
+|Item|Measured Value|
+|----------|----------|
+|Room|962|
+|Resistor Chart|690|
+|Finger|814||Bottom of Momentary Button|450|
+|Phone Flashlight|1015|
 
 # Discussion
 
@@ -92,5 +98,6 @@ Once the oscilloscope is connected to the LED, you can observe what happens to t
 
 # Conclusion
 Summarize what your aim was, what you did and what were the most important results. If you have any ideas or feedback about the lab you can propose them here (no complaints).
-In summary, we measured the resistance using the DMM we found out that most of the resistors fell within the tolerance.
-We also used a sensor and an Arduino controller to read a physical value. The error was acceptable/ too large. I think the resistance and capacitance measurements were long and repetitive, a better use of this time would have been to use the mathematical options of the oscilloscope.
+
+
+In summary, 
