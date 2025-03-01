@@ -84,9 +84,6 @@ The results obtained for step 1.1 of this lab are shown in the table below.
 
 # Discussion
 
-Did you make any design decisions that had an impact on the results? How did they impact the results? What do the results mean?
-Think about the lab exercises and make any interesting observation or analysis in this section too. Show that you learned something in this lab.
-
 By decreasing the delay in the code, the LED will stay illuminated even though it is still blinking. To accomplish this, we set the delay for both sections of the code to 10. This phenomenon, where the human eye maintains the impression of light even after removing the light source, is known as the persistence of vision. The persistence of vision plays a significant role in films to give the impression of motion. In movies, there are 35 frames per second. 
 
 
@@ -94,10 +91,7 @@ There are quite a few differences between analog and digital signals. One of the
 
 Blocking the light from the photoresistor does not immediately result in the LED turning off. This is because there is a delay of SensorValue between the on and off of the LED after covering and uncovering.  
 
-Once the oscilloscope is connected to the LED, you can observe what happens to the signal and LED brightness when the potentiometer is turned. The frequency on the oscilloscope is constant, the pulse width is the only thing that changes. When the potentiometer value increases, the pulse width, LED brightness, and sensor value all increase. AS the potentiometer values decreased. the pulse width, sensor value, and LED brightness all decrease. 
+Once the oscilloscope is connected to the LED, you can observe what happens to the signal and LED brightness when the potentiometer is turned. The frequency on the oscilloscope is constant, the pulse width is the only thing that changes. When the potentiometer value increases, the pulse width, LED brightness, and sensor value all increase. As the potentiometer values decreased. the pulse width, sensor value, and LED brightness all decrease. 
 
 # Conclusion
-Summarize what your aim was, what you did and what were the most important results. If you have any ideas or feedback about the lab you can propose them here (no complaints).
-
-
-In summary, 
+In summary, we used an Arduino to become familiar with microcontrollers. We used Arduinoi IDE software to connect our code to the Redboard. This allowed us to use the microcontroller to turn an LED on and off. Controlling this LED was done via a timer, a comparing circuit, and a PWM. We found that as the potentiometer value increased, the LED brightness, sensor value, and pulse width increased as well. When the potentiometer value decreased, the sensor value, pulse width, and LED brightness all decrease. 
