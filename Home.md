@@ -80,7 +80,11 @@ The results obtained for step 1.1 of this lab are shown in the table below.
 
 Did you make any design decisions that had an impact on the results? How did they impact the results? What do the results mean?
 Think about the lab exercises and make any interesting observation or analysis in this section too. Show that you learned something in this lab.
-There are quite few differences between analog and digital signals. 
+
+By decreasing the delay in the code, the LED will stay illuminated even though it is still blinking. To accomplish this, we set the delay for both sections of the code to 10. This phenomenon, where the human eye maintains the impression of light even after removing the light source, is known as the persistence of vision. The persistence of vision plays a significant role in films to give the impression of motion. In movies, there are 35 frames per second. 
+
+
+There are quite few differences between analog and digital signals. One of the main differences is that analog signals are continuous, while digital signals are discrete. 
 
 # Conclusion
 Summarize what your aim was, what you did and what were the most important results. If you have any ideas or feedback about the lab you can propose them here (no complaints).
