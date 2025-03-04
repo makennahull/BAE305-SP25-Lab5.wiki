@@ -1,7 +1,7 @@
 # Laboratory Report for Lab 5 of BAE305 Spring 2025
 # Lab 5– The Brain: Microcontrollers
 * By: Makenna Hull and Leah Moylan
-* Date Submitted: March __, 2025
+* Date Submitted: March 4, 2025
 
 # Summary
 Lab goal; summary of work performed; summary of outcome
