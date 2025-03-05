@@ -1,10 +1,9 @@
 # Laboratory Report for Lab 5 of BAE305 Spring 2025
 # Lab 5– The Brain: Microcontrollers
 * By: Makenna Hull and Leah Moylan
-* Date Submitted: March 4, 2025
+* Date Submitted: March 5, 2025
 
 # Summary
-Lab goal; summary of work performed; summary of outcome
 
 The goal of this lab is to understand the basics of microcontrollers using an Arduino. The Arduino IDE software was used alongside the microcontroller to connect our code to the RedBoard controller. The Arduino was used to turn an LED on and off. The intensity of the LED was determined by a PWM, a comparing circuit, and a timer. 
 
