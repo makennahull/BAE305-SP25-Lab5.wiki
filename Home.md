@@ -202,10 +202,46 @@ The results obtained for step 1.1 of this lab are shown in the table below.
 |Finger|814||Bottom of Momentary Button|450|
 |Phone Flashlight|1015|
 
-Details of the Code used in this lab are described below.
+## Code
+•	Description of the Arduino program's main sections (declarations, setup, & loop) and what each section does.
+•	Provide code snippets showing the program modifications you performed. Describe how these modifications worked. If the modifications affected the circuits, include updated schematics.
 
+### Part 1
+Code Sections:
+- Setup: Initializes the LED as an output.
+- Loop: Turns the LED on, pauses, turns the LED off, pauses. Runs forever.
+Changes Made:
+Blink plus
+- None
 
-The Oscope Results for Part 4 are shown below.
+### Part 2
+Code Sections:
+- Setup: Initializes serial communication at 9600 bits per second.
+- Loop: Reads the input of the potentiometer at A0, turns on the LED, pauses for the length of the input of the potentiometer, turns off the LED, pauses for the length of the input of the potentiometer. Runs forever.
+Changes Made:
+AnalogReadSerial plus
+- Added "digitalWrite" commands to turn on and off the LED.
+- Changed the argument of "delay" from "1" to "sensorValue" to read value from potentiometer.
+
+### Part 3
+Code Sections:
+- Setup: Initializes serial communication at 9600 bits per second.
+- Loop: Reads the input of the photoresistor at A0, turns on the LED if the photoresistor reads less than 600, else keeps the LED off. Runs forever.
+Changes Made:
+AnalogReadSerial plus
+- Added if else statement.
+- Changed argument of "delay" from "1" to "sensorValue" to read value from photoresistor.
+
+### Part 4
+Code Sections:
+- Setup: Initializes serial communication at 9600 bits per second.
+- Loop: Reads the input of the photoresistor at A0, turns on the LED if the photoresistor reads less than 600, else keeps the LED off. Runs forever.
+Changes Made:
+AnalogReadSerial plus
+- Added a mappedValue variable to change sensorValue of photoresistor from a 0-1023 value to a 0-255 value readable by the LED.
+- Used analogWrite to write the mappedValue to the LED.
+
+## Oscope Images for Part 4
 <p align="center">
 <img width=50% src="https://github.com/makennahull/BAE305-SP25-Lab5/blob/main/oscope.jpg">
 </p>
