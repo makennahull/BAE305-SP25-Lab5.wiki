@@ -18,18 +18,77 @@ The goal of this lab is to understand the basics of microcontrollers using an Ar
 * 10kΩ potentiomer
 
 # Assembly Procedures
-Provide basic summary of steps performed in lab (**Do not copy and paste from lab assignment.**) The important part here is to provide detail that you had to develop in the lab which will be more important in later labs.
-You must include Schematics, Engineering Drawings, and Programming if appropriate in this section.
-1. What *YOU* did. How *YOU* did it.
-2. We solder the resistors to a solder bread board.
-- We set the temperature of the soldering iron to 700 &deg;C.
-- We tinned the soldering iron.
-- We made contact of the soldering iron, the component to be soldered, and some solder. Below is a picture.
-![A test image](https://github.com/cjarro-uky/BAE305-SP24-Lab1/blob/main/20240110_100436.jpg)
-Or perhaps a nicer smaller, centered image like this (using html):
+### Part 1 - Blinking an LED
+1. We screwed the RedBoard into the sparkfun base and stuck the breadboard onto the sparkfun base.
+
+2. We plugged the RedBoard into our computer and connected it to Arduino IDE by selecting Tools>Board>Arduino Uno and Tools>Port>COM# (with # being the port number the RedBoard was connected to).
+
+3. We opened the blink program by selecting File>Examples>Basics>Blink.
+
+4. We added a 330Ω resistor and an LED to the breadboard in series and connected them to ground and pin 13 of the RedBoard. (Make sure to connected the anode [longer leg] to power and the cathode [shorter leg] to ground). Picture of the setup is shown below.
+
 <p align="center">
-  <img src=https://github.com/cjarro-uky/BAE305-SP24-Lab1/blob/main/20240110_100436.jpg width=50%>
+<img width=50% src="https://github.com/makennahull/BAE305-SP25-Lab5/blob/main/circuit1off.jpg">
 </p>
+<p align="center">
+  <em>Figure 1. RedBoard & Breadboard Setup for Part 1</em>
+</p>
+
+5. We ran the blink program and checked that the LED was blinking.
+
+6. We decreased the delay by changing the value in parentheses in lines 34 and 36 until the LED no longer appeared to be blinking.
+
+### Part 2 - Controlling an LED with a potentiometer
+1. We opened the Analog Read Serial program by selecting File>Examples>Basics>AnalogReadSerial.
+
+2. We added a 10kΩ potentiometer to our circuit from part 1 and connected it to power, ground, and A0.
+
+<p align="center">
+<img width=50% src="https://github.com/makennahull/BAE305-SP25-Lab5/blob/main/circuit2.jpg">
+</p>
+<p align="center">
+  <em>Figure 2. RedBoard & Breadboard Setup for Part 2</em>
+</p>
+
+3. We ran the program and opened the serial monitor to check that it was working.
+
+4. We added the Part 1 - Blinking an LED code to this program and set the delay value to the value read from the potentiometer.
+
+### Part 3 - Controlling an LED with a photoresistor
+1. We removed the potentiometer from our Part 2 circuit and added a photoresistor in series with a 10kΩ resistor. The photoresistor was connected to power and A0. The resistor was connected to ground. We used the same code as Part 2.
+
+<p align="center">
+<img width=50% src="https://github.com/makennahull/BAE305-SP25-Lab5/blob/main/circuit3.jpg">
+</p>
+<p align="center">
+  <em>Figure 3. RedBoard & Breadboard Setup for Part 3</em>
+</p>
+
+2. We put objects of varying opacity/brightness (laminated resistor chart, bottom of momentary button, finger, flashlight) in front of the photoresistor and recorded the values output in the serial monitor.
+
+3. We added an if else statement to the code to turn on the LED only when the photoresistor was sensing a value less than 600.
+
+### Part 4 - LED dimmer using PWM
+1. We used the circuit from Part 2 except for we changed the LED from pin A0 to pin 6 which is able to read PWM signals.
+
+<p align="center">
+<img width=50% src="https://github.com/makennahull/BAE305-SP25-Lab5/blob/main/circuit4.jpg">
+</p>
+<p align="center">
+  <em>Figure 4. RedBoard & Breadboard Setup for Part 4</em>
+</p>
+
+2. We used the code from Part 2 but added code to map the 0-1023 value of the potentiometer to a 0-255 value of the LED.
+
+3. We connected the oscilloscope to the LED and recorded what happened to the LED signal and brightness when we turned the potentiometer.
+
+<p align="center">
+<img width=50% src="https://github.com/makennahull/BAE305-SP25-Lab5/blob/main/finalcircuit.jpg">
+</p>
+<p align="center">
+  <em>Figure 5. Oscilloscope Connection for Part 4</em>
+</p>
+
 
 # Test Equipment
 1. Computer running Arduino IDE
@@ -37,33 +96,92 @@ Or perhaps a nicer smaller, centered image like this (using html):
 
 
 # Test Procedures
-This section deals with the method for obtaining your results. Make sure to be clear and concise such that a student next year can replicate the laboratory. How did you test the system to get your results.
-* To measure the equivalent resistance we placed the DMM in terminal X of R1 and terminal X on R3.
-* To measure the capacitance of the capacitor we used the DMM in mode X.
-If your lab requires code then this sections should be the one that describes the code. Like this:
+Code for each section was taken from Arduino IDE Examples and modified to fit the requirements of this lab. Descriptions of each code section and changes made are detailed in the Results section of this report.
+
+### Part 1
 ```c++
-void recvWithEndMarker() {
-    static byte ndx = 0;
-    char endMarker = '\n';
-    char rc;
-    
-    while (mySerial.available() > 0 && newData == false) {
-        rc = mySerial.read();
-        if (rc != endMarker) {
-            receivedChars[ndx] = rc;
-            ndx++;
-            if (ndx >= numChars) {
-                ndx = numChars - 1;
-            }
-        }
-        else {
-            receivedChars[ndx] = '\0'; // terminate the string
-            ndx = 0;
-            newData = true;
-        }
-    }
+
+// the setup function runs once when you press reset or power the board
+void setup() {
+  // initialize digital pin LED_BUILTIN as an output.
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+// the loop function runs over and over again forever
+void loop() {
+  digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)
+  delay(1000);                      // wait for a second
+  digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW
+  delay(1000);                      // wait for a second
 }
 ```
+
+Part 2
+```	
+// the setup routine runs once when you press reset:
+void setup() {
+  // initialize serial communication at 9600 bits per second:
+  Serial.begin(9600);
+}
+
+// the loop routine runs over and over again forever:
+void loop() {
+  // read the input on analog pin 0:
+  int sensorValue = analogRead(A0);
+  // print out the value you read:
+  Serial.println(sensorValue);
+  digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)
+  delay(sensorValue);                      // wait for a second
+  digitalWrite(LED_BUILTIN, LOW);  // turn the LED off by making the voltage LOW
+  delay(sensorValue);  
+}
+```
+
+### Part 3
+```
+// the setup routine runs once when you press reset:
+void setup() {
+  // initialize serial communication at 9600 bits per second:
+  Serial.begin(9600);
+}
+
+// the loop routine runs over and over again forever:
+void loop() {
+  // read the input on analog pin 0:
+  int sensorValue = analogRead(A0);
+  // print out the value you read:
+  Serial.println(sensorValue);
+  delay(sensorValue);  
+  if(sensorValue<600){
+//run if true
+digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)
+}
+else{
+//run if false
+ digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW
+}
+}
+```
+
+### Part 4
+```
+// the setup routine runs once when you press reset:
+  void setup() {
+    // initialize serial communication at 9600 bits per second:
+    Serial.begin(9600);
+  }
+  
+  // the loop routine runs over and over again forever:
+  void loop() {
+    // read the input on analog pin 0:
+    int sensorValue = analogRead(A0);
+    // print out the value you read:
+    Serial.println(sensorValue);
+    int mappedValue = map(sensorValue, 0, 1023, 0, 255);
+    analogWrite(6, mappedValue);
+  }
+```
+
 
 # Test Results
 The results obtained for step 1.1 of this lab are shown in the table below.
@@ -80,6 +198,24 @@ The results obtained for step 1.1 of this lab are shown in the table below.
 |Resistor Chart|690|
 |Finger|814||Bottom of Momentary Button|450|
 |Phone Flashlight|1015|
+
+Details of the Code used in this lab are described below.
+
+
+The Oscope Results for Part 4 are shown below.
+<p align="center">
+<img width=50% src="https://github.com/makennahull/BAE305-SP25-Lab5/blob/main/oscope.jpg">
+</p>
+<p align="center">
+  <em>Figure 6. Oscilloscope Results for Part 4</em>
+</p>
+
+<p align="center">
+<img width=50% src="https://github.com/makennahull/BAE305-SP25-Lab5/blob/main/oscope2.jpg">
+</p>
+<p align="center">
+  <em>Figure 7. Additional Oscilloscope Results for Part 4</em>
+</p>
 
 # Discussion
 
