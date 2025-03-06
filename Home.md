@@ -117,7 +117,7 @@ void loop() {
 ```
 
 Part 2
-```	
+```c++	
 // the setup routine runs once when you press reset:
 void setup() {
   // initialize serial communication at 9600 bits per second:
@@ -138,7 +138,7 @@ void loop() {
 ```
 
 ### Part 3
-```
+```c++
 // the setup routine runs once when you press reset:
 void setup() {
   // initialize serial communication at 9600 bits per second:
@@ -164,7 +164,7 @@ else{
 ```
 
 ### Part 4
-```
+```c++
 // the setup routine runs once when you press reset:
   void setup() {
     // initialize serial communication at 9600 bits per second:
