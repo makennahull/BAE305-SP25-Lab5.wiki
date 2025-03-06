@@ -210,6 +210,7 @@ The results obtained for step 1.1 of this lab are shown in the table below.
 Code Sections:
 - Setup: Initializes the LED as an output.
 - Loop: Turns the LED on, pauses, turns the LED off, pauses. Runs forever.
+
 Changes Made:
 Blink plus
 - None
@@ -218,6 +219,7 @@ Blink plus
 Code Sections:
 - Setup: Initializes serial communication at 9600 bits per second.
 - Loop: Reads the input of the potentiometer at A0, turns on the LED, pauses for the length of the input of the potentiometer, turns off the LED, pauses for the length of the input of the potentiometer. Runs forever.
+
 Changes Made:
 AnalogReadSerial plus
 - Added "digitalWrite" commands to turn on and off the LED.
@@ -227,6 +229,7 @@ AnalogReadSerial plus
 Code Sections:
 - Setup: Initializes serial communication at 9600 bits per second.
 - Loop: Reads the input of the photoresistor at A0, turns on the LED if the photoresistor reads less than 600, else keeps the LED off. Runs forever.
+
 Changes Made:
 AnalogReadSerial plus
 - Added if else statement.
@@ -236,6 +239,7 @@ AnalogReadSerial plus
 Code Sections:
 - Setup: Initializes serial communication at 9600 bits per second.
 - Loop: Reads the input of the photoresistor at A0, turns on the LED if the photoresistor reads less than 600, else keeps the LED off. Runs forever.
+
 Changes Made:
 AnalogReadSerial plus
 - Added a mappedValue variable to change sensorValue of photoresistor from a 0-1023 value to a 0-255 value readable by the LED.
